@@ -1,0 +1,3 @@
+[workspace]
+title = "song-insight-gateway"
+packages = ["songs_api"]

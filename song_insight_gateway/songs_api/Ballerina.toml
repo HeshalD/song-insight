@@ -1,0 +1,9 @@
+[package]
+org = "heshal"
+name = "songs_api"
+version = "0.1.0"
+distribution = "2201.14.2"
+title = "songs_api"
+
+[build-options]
+sticky = true

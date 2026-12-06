@@ -1,0 +1,55 @@
+# ---------- secrets ----------
+.env
+.env.*
+!.env.example
+Config.toml
+*.pem
+*.key
+
+# ---------- Ballerina (song_insight_gateway) ----------
+# Build output and the runnable jar (also holds TryIt.hurl and logs)
+target/
+# Compiler-generated sources
+generated/
+# Dev-time tracing
+trace_enabled.bal
+# JVM heap dumps (bal run is configured to write them into the package dir)
+*.hprof
+# NOTE: Ballerina.toml and Dependencies.toml are intentionally committed.
+
+# ---------- Python (ml-service) ----------
+venv/
+venv*/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# ---------- ML data and caches (large / reproducible) ----------
+ml-service/data/
+ml-service/src/data/
+ml-service/src/uploads/
+ml-service/uploads/
+ml-service/.tfhub_cache/
+# TensorFlow SavedModel artifacts (downloaded/large)
+ml-service/models/saved_model.pb
+ml-service/models/variables/
+# Local sample audio (~55 MB). Remove these lines if you want samples in git.
+ml-service/examples/*.wav
+ml-service/examples/*.mp3
+ml-service/examples/*.mp4
+
+# ---------- logs ----------
+*.log
+
+# ---------- editors / OS ----------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
