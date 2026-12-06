@@ -1,0 +1,30 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# virtual environments
+venv/
+venv*/
+.venv/
+env/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# large / generated data
+/data/
+/src/data/
+/src/uploads/
+/uploads/
+/.tfhub_cache/
+/models/saved_model.pb
+/models/variables/
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+*.log
