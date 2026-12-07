@@ -1,0 +1,188 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Dark mode is class based and never enabled, so `dark:` utilities in the
+   shadcn components stay inert (instead of following the OS setting). */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design rules
+ *  - Helvetica only (Arial is the OS fallback on Windows). No web fonts.
+ *  - Black, white and greys only. No colour, including error states.
+ *  - Flat: no shadows, no gradients, radius 0, 1px borders.
+ */
+
+@theme inline {
+  /* One typeface everywhere, including the slots Tailwind uses for
+     monospace and serif text. */
+  --font-sans: Helvetica, Arial, sans-serif;
+  --font-serif: Helvetica, Arial, sans-serif;
+  --font-mono: Helvetica, Arial, sans-serif;
+  --font-heading: Helvetica, Arial, sans-serif;
+  --default-font-family: Helvetica, Arial, sans-serif;
+  --default-mono-font-family: Helvetica, Arial, sans-serif;
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  /* Square corners at every size. */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
+}
+
+/* Every shadcn token is greyscale. Muted text (#555) and input borders
+   (#767676) keep WCAG AA contrast on white. */
+:root {
+  --background: #fff;
+  --foreground: #000;
+  --card: #fff;
+  --card-foreground: #000;
+  --popover: #fff;
+  --popover-foreground: #000;
+  --primary: #000;
+  --primary-foreground: #fff;
+  --secondary: #f2f2f2;
+  --secondary-foreground: #000;
+  --muted: #f2f2f2;
+  --muted-foreground: #555;
+  --accent: #f2f2f2;
+  --accent-foreground: #000;
+  --destructive: #000;
+  --border: #d4d4d4;
+  --input: #767676;
+  --ring: #000;
+  --chart-1: #000;
+  --chart-2: #333;
+  --chart-3: #666;
+  --chart-4: #999;
+  --chart-5: #ccc;
+  --radius: 0;
+  --sidebar: #fff;
+  --sidebar-foreground: #000;
+  --sidebar-primary: #000;
+  --sidebar-primary-foreground: #fff;
+  --sidebar-accent: #f2f2f2;
+  --sidebar-accent-foreground: #000;
+  --sidebar-border: #d4d4d4;
+  --sidebar-ring: #000;
+
+  color-scheme: light;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: Helvetica, Arial, sans-serif;
+  }
+
+  /* Form controls and code do not inherit the font by default. */
+  button,
+  input,
+  select,
+  textarea,
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: inherit;
+  }
+
+  ::selection {
+    background: #000;
+    color: #fff;
+  }
+
+  /* One visible focus style for everything: a 2px black outline. */
+  :focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 3px;
+  }
+}
+
+/* Hard guard for the flat style, in case a component class slips through. */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* Indeterminate progress: a block that slides across the track. */
+@keyframes progress-indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+.progress-indeterminate {
+  animation: progress-indeterminate 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* No sliding: show a static, full-width grey bar instead. The status text
+     next to it says that work is in progress. */
+  .progress-indeterminate {
+    animation: none !important;
+    width: 100%;
+    background-color: var(--muted-foreground);
+  }
+}
