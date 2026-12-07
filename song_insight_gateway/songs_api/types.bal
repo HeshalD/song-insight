@@ -19,3 +19,26 @@ public type SongInsight record {|
     Mood mood;
     string? summary?;
 |};
+
+public type Song record {|
+    string title?;
+    string artist?;
+    string album?;
+    int year?;
+|};
+
+public type Audio record {|
+    decimal tempoBpm;
+    string 'key;
+    string genre;
+    decimal energy;
+    decimal valence;
+    string mood;
+|};
+
+public type SongResult record {|
+    boolean recognized;
+    Song song;
+    Audio audio;
+    string summary?;
+|};

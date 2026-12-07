@@ -6,10 +6,29 @@ import numpy as np
 # Valence (happiness): based on key (Major = positive, Minor = negative)
 # You can later replace this with a trained ML model
 
-MAJOR_KEYS = [
-    "C Major","C# Major","D Major","D# Major","E Major","F Major","F# Major",
-    "G Major","G# Major","A Major","A# Major","B Major"
-]
+def key_mode(key):
+    """Return "major", "minor" or None (unknown) for a key string.
+
+    pymusickit returns lowercase strings such as "a major" / "c# minor"; this also
+    accepts "A Major", "Amaj", "Am", "A min", "Bb minor", "F#M" and similar.
+    Anything it cannot parse (None, "", "unknown", "n/a") is None.
+    """
+    if not isinstance(key, str):
+        return None
+    k = key.strip().replace("♯", "#").replace("♭", "b")
+    if len(k) < 2 or k[0].upper() not in "ABCDEFG":
+        return None
+    rest = k[1:]
+    if rest[0] in "#b":
+        rest = rest[1:]
+    rest = rest.strip(" -_")
+    # Case-sensitive only for the one-letter forms ("Am" minor vs "AM" major).
+    if rest in ("M",) or rest.lower() in ("major", "maj"):
+        return "major"
+    if rest in ("m",) or rest.lower() in ("minor", "min"):
+        return "minor"
+    return None
+
 
 def determine_mood(bpm, loudness_rms, key):
     """
@@ -26,10 +45,13 @@ def determine_mood(bpm, loudness_rms, key):
     energy = (energy_bpm + energy_loudness) / 2.0
 
     # Determine valence (happiness) from key
-    if key is None:
-        valence = 0.5  # unknown
+    mode = key_mode(key)
+    if mode == "major":
+        valence = 1.0
+    elif mode == "minor":
+        valence = 0.0
     else:
-        valence = 1.0 if key in MAJOR_KEYS else 0.0
+        valence = 0.5  # unknown
 
     return {
         "energy": round(energy, 3),

@@ -213,6 +213,9 @@ dependencies = [
 	{org = "ballerina", name = "lang.value"},
 	{org = "ballerina", name = "observe"}
 ]
+modules = [
+	{org = "ballerina", packageName = "log", moduleName = "log"}
+]
 
 [[package]]
 org = "ballerina"
@@ -297,7 +300,8 @@ org = "heshal"
 name = "songs_api"
 version = "0.1.0"
 dependencies = [
-	{org = "ballerina", name = "http"}
+	{org = "ballerina", name = "http"},
+	{org = "ballerina", name = "log"}
 ]
 modules = [
 	{org = "heshal", packageName = "songs_api", moduleName = "songs_api"}

@@ -5,6 +5,7 @@ async callers should run it with asyncio.to_thread.
 """
 import logging
 import os
+import re
 from pathlib import Path
 from typing import Optional
 
@@ -16,6 +17,8 @@ load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 log = logging.getLogger(__name__)
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+# OpenRouter model ids are "<provider>/<model>"; a bare "gpt-3.5-turbo" is rejected.
+DEFAULT_MODEL = "openai/gpt-3.5-turbo"
 MAX_LYRICS_CHARS = 3000  # lyrics are prompt input only; keep the prompt bounded
 
 
@@ -35,7 +38,9 @@ def summarize_song(song_name: str, artist: str, lyrics: Optional[str] = None) ->
             "OPENAI_API_KEY is not set. Copy .env.example to .env and fill it in, "
             "or run with DEMO_MODE=1."
         )
-    model = os.getenv("OPENAI_MODEL", "gpt-3.5-turbo")
+    model = (os.getenv("OPENAI_MODEL") or DEFAULT_MODEL).strip()
+    base_url = (os.getenv("OPENAI_BASE_URL") or OPENROUTER_BASE_URL).strip()
+    api_key = api_key.strip()
 
     prompt = (
         f'Summarize the meaning and themes of the song "{song_name}" by {artist}. '
@@ -48,7 +53,7 @@ def summarize_song(song_name: str, artist: str, lyrics: Optional[str] = None) ->
         )
 
     try:
-        client = OpenAI(api_key=api_key, base_url=OPENROUTER_BASE_URL)
+        client = OpenAI(api_key=api_key, base_url=base_url)
         response = client.chat.completions.create(
             model=model,
             messages=[
@@ -63,8 +68,11 @@ def summarize_song(song_name: str, artist: str, lyrics: Optional[str] = None) ->
             temperature=0.7,
         )
         text = (response.choices[0].message.content or "").strip()
+        if not text:
+            log.warning("Song summary failed (model=%s): empty completion", model)
         return text or None
     except Exception as exc:
-        # Log only the exception type: never the message, which could echo request details.
-        log.warning("Song summary failed (%s)", type(exc).__name__)
+        msg = str(exc).replace(api_key, "[REDACTED]")
+        msg = re.sub(r"'user_id': '[^']*'", "'user_id': '[REDACTED]'", msg)[:500]
+        log.warning("Song summary failed (model=%s): %s: %s", model, type(exc).__name__, msg)
         return None
