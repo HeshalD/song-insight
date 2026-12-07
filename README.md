@@ -49,6 +49,7 @@ access to download the VGGish model, but no key.
 11. [Development process](#development-process)
 12. [Known limitations](#known-limitations)
 13. [Troubleshooting](#troubleshooting)
+14. [License](#license)
 
 ---
 
@@ -672,3 +673,12 @@ specification, then type-checked, linted and built.
 | M4A or MP3 files fail with 400 | Install ffmpeg and make sure it is on `PATH`, so librosa/audioread can decode them |
 | There is never a summary | `OPENAI_API_KEY` is not set, or the song was not recognised. Check the ML service logs for "Song summary failed" |
 | Port 9090 or 8000 is already in use | Change `defaultListenerPort` in `Config.toml` (and the proxy target in `vite.config.ts`), or start `uvicorn` with another `--port` and update `mlServiceUrl` |
+
+---
+
+## License
+
+This project's code is released under the [MIT License](LICENSE).
+Third-party libraries and models it uses, such as VGGish, Shazam access via
+`shazamio`, and the Python and npm dependencies, keep their own licenses and
+terms.
